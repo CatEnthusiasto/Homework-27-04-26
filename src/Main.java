@@ -34,10 +34,27 @@ void main() {
 
     System.out.println("\n--Task 3--");
 
+    System.out.println("\n--Task 3.1--");
+
     int budget = 1450;
     int day = 1;
 
     while (budget >= 100) {
+        if (day % 5 == 0) {
+            day++;
+            continue;
+        }
+        day++;
+        budget -= 100;
+    }
+    System.out.println("Автомобиль можно оставить на " + day + " дней");
+
+    System.out.println("\n--Task 3.2--");
+
+    budget = 1450;
+    day = 1;
+
+    for (; budget >= 100; ) {
         if (day % 5 == 0) {
             day++;
             continue;
@@ -81,7 +98,8 @@ void main() {
             minute++;
             if (minute % 10 == 0) {
                 overheats++;
-                System.out.println("Перегрев!");
+                System.out.println("\nПерегрев!");
+                minute += 2;
                 continue;
             }
             charge += 2;
